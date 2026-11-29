@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Learning Journal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #172033;
+    min-height: 100vh;
+}
+
+header {
+    background: #102b55;
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+header p {
+    color: #d4e2fa;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.06);
+    margin-bottom: 22px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: #142b4e;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 15px 0 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5deeb;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+    background: white;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+    margin-top: 18px;
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.folder-create {
+    display: flex;
+    gap: 10px;
+}
+
+.folder-create input {
+    flex: 1;
+    min-width: 0;
+}
+
+.folder-create button {
+    background: #102b55;
+    color: white;
+    white-space: nowrap;
+}
+
+.folder-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.folder-card {
+    background: #f7f9fd;
+    border: 1px solid #e1e8f2;
+    padding: 16px;
+    border-radius: 11px;
+}
+
+.folder-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.folder-name {
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.folder-count {
+    color: #718096;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.folder-open {
+    background: #e5edff;
+    color: #1d4ed8;
+    margin-top: 13px;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 8px 11px;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+.topic-item {
+    border: 1px solid #e1e8f2;
+    padding: 17px;
+    border-radius: 10px;
+    margin-bottom: 13px;
+    background: #fff;
+}
+
+.topic-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.topic-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #17345e;
+    overflow-wrap: anywhere;
+}
+
+.topic-details {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+    color: #45546b;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.topic-date {
+    font-size: 12px;
+    color: #8994a5;
+    margin-top: 12px;
+}
+
+.back-btn {
+    background: #e8eef8;
+    color: #18365f;
+    margin-bottom: 16px;
+}
+
+.undo-box {
+    display: none;
+    background: #fff8e6;
+    border: 1px solid #f3d38a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.undo-box.show {
+    display: flex;
+}
+
+.undo-text {
+    font-size: 14px;
+    color: #76520a;
+}
+
+.undo-btn {
+    background: #d99b18;
+    color: white;
+}
+
+.empty {
+    text-align: center;
+    color: #8994a5;
+    padding: 25px 10px;
+    font-size: 14px;
+}
+
+.status {
+    font-size: 14px;
+    margin-top: 12px;
+    color: #15803d;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+@media(max-width: 550px) {
+    .card {
+        padding: 18px;
+    }
+
+    .folder-create {
+        flex-direction: column;
+    }
+
+    .folder-create button {
+        width: 100%;
+    }
+
+    .topic-top {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Business Learning Journal</h1>
+    <p>Organize your knowledge. Build your future.</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Create New Folder</h2>
+
+        <div class="folder-create">
+            <input type="text" id="folderName"
+                   placeholder="Enter folder name">
+            <button onclick="createFolder()">+ Create Folder</button>
+        </div>
+
+        <p id="folderStatus" class="status"></p>
+    </div>
+
+    <div class="card">
+        <h2>Add New Learning</h2>
+
+        <form id="learningForm">
+            <label for="topic">Topic</label>
+            <input type="text" id="topic"
+                   placeholder="Enter topic name" required>
+
+            <label for="details">Details</label>
+            <textarea id="details"
+                      placeholder="Write your learning details..."
+                      required></textarea>
+
+            <label for="folderSelect">Select Folder</label>
+            <select id="folderSelect" required>
+                <option value="">Create a folder first</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                Save Learning
+            </button>
+        </form>
+
+        <p id="saveStatus" class="status"></p>
+    </div>
+
+    <div id="undoBox" class="undo-box">
+        <div>
+            <div class="undo-text" id="undoMessage">
+                Item deleted.
+            </div>
+            <div class="undo-text" id="undoTimer"></div>
+        </div>
+        <button class="undo-btn" onclick="undoDelete()">
+            Undo
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>My Learning Folders</h2>
+        <div id="folderList" class="folder-list"></div>
+    </div>
+
+    <div class="card" id="topicsSection" style="display:none;">
+        <button class="back-btn" onclick="closeFolder()">
+            ← Back to Folders
+        </button>
+
+        <h2 id="selectedFolderTitle">Folder Topics</h2>
+        <div id="topicList"></div>
+    </div>
+
+</div>
+
+<script>
+const STORAGE_KEY = "businessJournalFolders_v2";
+const TRASH_KEY = "businessJournalUndo_v2";
+const UNDO_DURATION = 30000;
+
+let folders = [];
+let undoData = null;
+let undoInterval = null;
+let activeFolderId = null;
+
+function makeId() {
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+}
+
+function loadData() {
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        const parsed = stored ? JSON.parse(stored) : [];
+
+        folders = Array.isArray(parsed) ? parsed : [];
+
+        folders = folders.filter(folder =>
+            folder &&
+            typeof folder.id === "string" &&
+            typeof folder.name === "string" &&
+            Array.isArray(folder.topics)
+        );
+    } catch (error) {
+        folders = [];
+        alert("Saved data could not be read. Please check browser storage.");
+    }
+
+    try {
+        const storedUndo = localStorage.getItem(TRASH_KEY);
+        undoData = storedUndo ? JSON.parse(storedUndo) : null;
+
+        if (
+            undoData &&
+            undoData.deadline > Date.now() &&
+            Array.isArray(undoData.items)
+        ) {
+            showUndo();
+        } else {
+            undoData = null;
+            localStorage.removeItem(TRASH_KEY);
+        }
+    } catch (error) {
+        undoData = null;
+    }
+}
+
+function saveData() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(folders));
+        return true;
+    } catch (error) {
+        alert("Could not save data. Browser storage may be full or unavailable.");
+        return false;
+    }
+}
+
+function createFolder() {
+    const input = document.getElementById("folderName");
+    const name = input.value.trim();
+
+    if (!name) {
+        alert("Please enter a folder name.");
+        return;
+    }
+
+    const exists = folders.some(folder =>
+        folder.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (exists) {
+        alert("A folder with this name already exists.");
+        return;
+    }
+
+    const newFolder = {
+        id: makeId(),
+        name: name,
+        topics: []
+    };
+
+    folders.push(newFolder);
+
+    if (!saveData()) {
+        folders.pop();
+        return;
+    }
+
+    input.value = "";
+    document.getElementById("folderStatus").textContent =
+        "Folder created successfully.";
+
+    renderAll();
+}
+
+document.getElementById("learningForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const topic = document.getElementById("topic").value.trim();
+    const details = document.getElementById("details").value.trim();
+    const folderId = document.getElementById("folderSelect").value;
+
+    if (!topic || !details || !folderId) {
+        alert("Please fill in all fields and select a folder.");
+        return;
+    }
+
+    const folder = folders.find(item => item.id === folderId);
+
+    if (!folder) {
+        alert("Selected folder was not found.");
+        return;
+    }
+
+    const newTopic = {
+        id: makeId(),
+        title: topic,
+        details: details,
+        date: new Date().toISOString()
+    };
+
+    folder.topics.push(newTopic);
+
+    if (!saveData()) {
+        folder.topics.pop();
+        return;
+    }
+
+    this.reset();
+
+    document.getElementById("saveStatus").textContent =
+        "Learning saved successfully!";
+
+    renderAll();
+});
+
+function renderAll() {
+    renderFolders();
+    renderSelect();
+    renderTopics();
+}
+
+function renderFolders() {
+    const list = document.getElementById("folderList");
+    list.replaceChildren();
+
+    if (folders.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No folders yet. Create your first folder above.";
+        list.appendChild(empty);
+        return;
+    }
+
+    folders.forEach(folder => {
+        const card = document.createElement("div");
+        card.className = "folder-card";
+
+        const heading = document.createElement("div");
+        heading.className = "folder-heading";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "folder-name";
+        name.textContent = "📁 " + folder.name;
+
+        const count = document.createElement("div");
+        count.className = "folder-count";
+        count.textContent = folder.topics.length + " topics";
+
+        info.append(name, count);
+
+        const del = document.createElement("button");
+        del.className = "delete-btn";
+        del.textContent = "Delete";
+        del.addEventListener("click", () => deleteFolder(folder.id));
+
+        heading.append(info, del);
+
+        const open = document.createElement("button");
+        open.className = "folder-open";
+        open.textContent = "Open Folder";
+        open.addEventListener("click", () => openFolder(folder.id));
+
+        card.append(heading, open);
+        list.appendChild(card);
+    });
+}
+
+function renderSelect() {
+    const select = document.getElementById("folderSelect");
+    select.replaceChildren();
+
+    if (folders.length === 0) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "Create a folder first";
+        select.appendChild(option);
+        select.disabled = true;
+        return;
+    }
+
+    select.disabled = false;
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "Choose a folder";
+    select.appendChild(first);
+
+    folders.forEach(folder => {
+        const option = document.createElement("option");
+        option.value = folder.id;
+        option.textContent = folder.name;
+        select.appendChild(option);
+    });
+}
+
+function openFolder(folderId) {
+    activeFolderId = folderId;
+    document.getElementById("topicsSection").style.display = "block";
+    document.getElementById("topicsSection")
+        .scrollIntoView({ behavior: "smooth" });
+
+    renderTopics();
+}
+
+function closeFolder() {
+    activeFolderId = null;
+    document.getElementById("topicsSection").style.display = "none";
+}
+
+function renderTopics() {
+    const section = document.getElementById("topicsSection");
+    const list = document.getElementById("topicList");
+    list.replaceChildren();
+
+    if (!activeFolderId) {
+        section.style.display = "none";
+        return;
+    }
+
+    const folder = folders.find(item => item.id === activeFolderId);
+
+    if (!folder) {
+        closeFolder();
+        return;
+    }
+
+    section.style.display = "block";
+    document.getElementById("selectedFolderTitle").textContent =
+        "📁 " + folder.name;
+
+    if (folder.topics.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No topics saved in this folder yet.";
+        list.appendChild(empty);
+        return;
+    }
+
+    folder.topics.forEach(topic => {
+        const item = document.createElement("div");
+        item.className = "topic-item";
+
+        const top = document.createElement("div");
+        top.className = "topic-top";
+
+        const title = document.createElement("div");
+        title.className = "topic-title";
+        title.textContent = topic.title;
+
+        const del = document.createElement("button");
+        del.className = "delete-btn";
+        del.textContent = "Delete";
+        del.addEventListener("click", () =>
+            deleteTopic(folder.id, topic.id)
+        );
+
+        top.append(title, del);
+
+        const details = document.createElement("div");
+        details.className = "topic-details";
+        details.textContent = topic.details;
+
+        const date = document.createElement("div");
+        date.className = "topic-date";
+
+        const parsedDate = new Date(topic.date);
+        date.textContent = "Saved: " +
+            (isNaN(parsedDate.getTime())
+                ? "Date unavailable"
+                : parsedDate.toLocaleString());
+
+        item.append(top, details, date);
+        list.appendChild(item);
+    });
+}
+
+function startUndo(data, message) {
+    if (undoInterval) {
+        clearInterval(undoInterval);
+    }
+
+    undoData = {
+        items: data,
+        deadline: Date.now() + UNDO_DURATION
+    };
+
+    try {
+        localStorage.setItem(TRASH_KEY, JSON.stringify(undoData));
+    } catch (error) {
+        undoData = null;
+        alert("Undo could not be saved. Please check browser storage.");
+        return false;
+    }
+
+    document.getElementById("undoMessage").textContent = message;
+    showUndo();
+    return true;
+}
+
+function showUndo() {
+    document.getElementById("undoBox").classList.add("show");
+    updateUndoTimer();
+
+    if (undoInterval) clearInterval(undoInterval);
+
+    undoInterval = setInterval(updateUndoTimer, 250);
+}
+
+function updateUndoTimer() {
+    if (!undoData) return;
+
+    const remaining = Math.max(
+        0,
+        Math.ceil((undoData.deadline - Date.now()) / 1000)
+    );
+
+    document.getElementById("undoTimer").textContent =
+        "Undo available for " + remaining + " seconds";
+
+    if (remaining <= 0) {
+        clearUndo();
+    }
+}
+
+function clearUndo() {
+    if (undoInterval) {
+        clearInterval(undoInterval);
+        undoInterval = null;
+    }
+
+    undoData = null;
+
+    try {
+        localStorage.removeItem(TRASH_KEY);
+    } catch (error) {}
+
+    document.getElementById("undoBox").classList.remove("show");
+}
+
+function deleteFolder(folderId) {
+    const index = folders.findIndex(folder => folder.id === folderId);
+    if (index === -1) return;
+
+    const folder = folders[index];
+
+    if (!confirm(
+        'Delete "' + folder.name +
+        '" and all its topics? You can undo this for 30 seconds.'
+    )) return;
+
+    const removed = folders.splice(index, 1)[0];
+
+    if (!saveData()) {
+        folders.splice(index, 0, removed);
+        return;
+    }
+
+    if (!startUndo([{
+        type: "folder",
+        index: index,
+        data: removed
+    }], "Folder deleted. You can restore it.")) {
+        folders.splice(index, 0, removed);
+        saveData();
+        return;
+    }
+
+    if (activeFolderId === folderId) closeFolder();
+
+    renderAll();
+}
+
+function deleteTopic(folderId, topicId) {
+    const folder = folders.find(item => item.id === folderId);
+    if (!folder) return;
+
+    const index = folder.topics.findIndex(topic => topic.id === topicId);
+    if (index === -1) return;
+
+    const removed = folder.topics.splice(index, 1)[0];
+
+    if (!saveData()) {
+        folder.topics.splice(index, 0, removed);
+        return;
+    }
+
+    if (!startUndo([{
+        type: "topic",
+        folderId: folderId,
+        index: index,
+        data: removed
+    }], "Topic deleted. You can restore it.")) {
+        folder.topics.splice(index, 0, removed);
+        saveData();
+        return;
+    }
+
+    renderAll();
+}
+
+function undoDelete() {
+    if (!undoData || undoData.deadline <= Date.now()) {
+        clearUndo();
+        return;
+    }
+
+    const previousFolders = JSON.parse(JSON.stringify(folders));
+
+    undoData.items.forEach(item => {
+        if (item.type === "folder") {
+            folders.splice(item.index, 0, item.data);
+        } else if (item.type === "topic") {
+            const folder = folders.find(f => f.id === item.folderId);
+
+            if (folder) {
+                folder.topics.splice(item.index, 0, item.data);
+            } else {
+                alert("The original folder no longer exists. Topic could not be restored.");
+            }
+        }
+    });
+
+    if (!saveData()) {
+        folders = previousFolders;
+        renderAll();
+        return;
+    }
+
+    clearUndo();
+    renderAll();
+}
+
+loadData();
+renderAll();
+</script>
+
+</body>
+</html>
